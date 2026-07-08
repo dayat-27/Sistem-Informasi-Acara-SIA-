@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIA Event — Universitas Islam Riau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#0c5c3f" stroke="#d4a13d" stroke-width="1.5"/>
+          <path d="M25 12a9 9 0 1 0 0 16 11 11 0 1 1 0-16z" fill="#f0d98c"/>
+          <circle cx="27" cy="11.5" r="1.6" fill="#f0d98c"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">SIA Event <span>UIR</span></div>
+        <div class="brand-sub">Universitas Islam Riau — Manajemen Event Kampus</div>
+      </div>
+    </div>
+    <button class="btn btn-gold" id="btnOpenAdd">+ Tambah Event</button>
+  </header>
+  <div class="topbar-edge"></div>
+
+  <main class="container">
+    <section class="page-head">
+      <div>
+        <h1><span class="flourish">✦</span> Daftar Event Kampus</h1>
+        <p id="eventCount">0 event tercatat</p>
+      </div>
+      <div class="filter-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Cari nama event...">
+        </div>
+        <select id="filterStatus">
+          <option value="">Semua Status</option>
+          <option value="Akan Datang">Akan Datang</option>
+          <option value="Berlangsung">Berlangsung</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Dibatalkan">Dibatalkan</option>
+        </select>
+      </div>
+    </section>
+    <div class="section-divider"></div>
+
+    <div class="board" id="board"></div>
+
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="skyline">
+        <span class="minaret"></span>
+        <span class="dome-lg"></span>
+        <span class="minaret"></span>
+      </div>
+      <h3>Belum ada event</h3>
+      <p>Tambahkan event kampus pertama kamu lewat tombol di atas.</p>
+    </div>
+  </main>
+
+  <!-- Modal Tambah / Ubah -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-arch"></div>
+      <div class="modal-head">
+        <h2 id="modalTitle">Tambah Event</h2>
+        <button class="modal-close" id="btnCloseModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="eventForm">
+        <div class="form-row">
+          <label for="nama_event">Nama Event</label>
+          <input type="text" id="nama_event" placeholder="Contoh: Tabligh Akbar Ramadhan" required>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="kategori">Kategori</label>
+            <select id="kategori" required>
+              <option value="Seminar">Seminar</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Olahraga">Olahraga</option>
+              <option value="Kompetisi">Kompetisi</option>
+              <option value="Keagamaan">Keagamaan</option>
+              <option value="Bakti Sosial">Bakti Sosial</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="lokasi">Lokasi</label>
+          <input type="text" id="lokasi" placeholder="Contoh: Aula Rektorat UIR" required>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="penanggung_jawab">Penanggung Jawab</label>
+            <input type="text" id="penanggung_jawab" placeholder="Nama panitia" required>
+          </div>
+          <div class="form-row">
+            <label for="kuota">Kuota Peserta</label>
+            <input type="number" id="kuota" min="0" placeholder="Contoh: 150" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="status">Status</label>
+          <select id="status" required>
+            <option value="Akan Datang">Akan Datang</option>
+            <option value="Berlangsung">Berlangsung</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" rows="3" placeholder="Jelaskan singkat mengenai event ini..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold" id="btnSubmit">Simpan Event</button>
+          <button type="button" class="btn btn-outline" id="btnCancel">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div class="modal-overlay" id="deleteOverlay">
+    <div class="modal modal-sm">
+      <h2>Hapus Event?</h2>
+      <p id="deleteMessage" class="delete-msg"></p>
+      <div class="form-actions">
+        <button class="btn btn-danger" id="btnConfirmDelete">Ya, Hapus</button>
+        <button class="btn btn-outline" id="btnCancelDelete">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
